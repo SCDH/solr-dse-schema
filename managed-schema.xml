@@ -286,6 +286,23 @@
       <filter name="lowercase"/>
     </analyzer>
   </fieldType>
+  <fieldType name="text_html_ar" class="solr.TextField" positionIncrementGap="100">
+    <analyzer type="index">
+      <charFilter name="htmlStrip"/>
+      <tokenizer name="standard"/>
+      <filter name="lowercase"/>
+      <filter name="stop" ignoreCase="true" words="lang/stopwords_ar.txt"/>
+      <filter name="arabicNormalization"/>
+      <filter name="arabicStem"/>
+    </analyzer>
+    <analyzer type="query">
+      <tokenizer name="standard"/>
+      <filter name="lowercase"/>
+      <filter name="stop" ignoreCase="true" words="lang/stopwords_ar.txt"/>
+      <filter name="arabicNormalization"/>
+      <filter name="arabicStem"/>
+    </analyzer>
+  </fieldType>
   <fieldType name="text_general_rev" class="solr.TextField" positionIncrementGap="100">
     <analyzer type="index">
       <tokenizer name="standard"/>
@@ -450,7 +467,7 @@
   <field name="_text_" type="text_general" multiValued="true" indexed="true" stored="false"/>
   <field name="_version_" type="plong" indexed="false" stored="false"/>
   <field name="html-uri" type="string" docValues="true" indexed="true" stored="false" useDocValuesAsStored="true"/>
-  <field name="html_ar" type="text_general" docValues="false" indexed="true" stored="true"/>
+  <field name="html_ar" type="text_html_ar" docValues="false" indexed="true" stored="true"/>
   <field name="id" type="string" multiValued="false" indexed="true" required="true" stored="true"/>
   <field name="lang" type="string" docValues="true" indexed="true" stored="false" useDocValuesAsStored="true"/>
   <field name="meter" type="string" docValues="true" indexed="true" stored="false" useDocValuesAsStored="true"/>
