@@ -4,8 +4,9 @@
 
     <xsl:mode on-no-match="shallow-copy"/>
 
-    <!-- for every text_* field type, make a html_* field type -->
-    <xsl:template match="fieldType[matches(@name, '^text_')]">
+    <!-- for every text_* field type, make a html_* field type.
+        The second predicate makes this template idempotent -->
+    <xsl:template match="fieldType[matches(@name, '^text_')][let $name:=@name return not(//fieldType[@name eq replace($name, '^text', 'html')])]">
         <!-- copy the existing type -->
         <xsl:copy-of select="."/>
         <xsl:text>&#xa;  </xsl:text>
@@ -40,8 +41,10 @@
         </xsl:copy>
     </xsl:template>
 
-    <!-- for every dynamic text field, make a dynamic html field -->
-    <xsl:template match="dynamicField[matches(@type, '^text_') and matches(@name, 'txt')]">
+
+    <!-- for every dynamic text field, make a dynamic html field.
+        The second predicate makes this template idempotent -->
+    <xsl:template match="dynamicField[matches(@type, '^text_') and matches(@name, 'txt')][let $name:=@name return not(//dynamicField[@name eq replace($name, 'txt', 'htm')])]">
         <!-- copy the existing dynamic field -->
         <xsl:copy-of select="."/>
         <xsl:text>&#xa;  </xsl:text>
@@ -54,8 +57,9 @@
     </xsl:template>
 
 
-    <!-- special fields -->
-    <xsl:template match="field[@name eq '_text_']">
+    <!-- special fields.
+        The second predicate makes this template idempotent -->
+    <xsl:template match="field[@name eq '_text_'][not(//field[@name eq '_html_'])]">
         <!-- copy existing field -->
         <xsl:copy-of select="."/>
         <xsl:text>&#xa;  </xsl:text>
