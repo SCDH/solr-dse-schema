@@ -1,13 +1,13 @@
 # Changes
 
-## dev
+## 0.2.0
 
 - add a `html_LANG` field type for every `text_LANG` field type
 - add a dynamic `*_htm_LANG` for every dynamic `*_txt_LANG` field
 - add a `_html_` with type `html_general` analogously to the field
   `_text_`
 
-## 0.1.0
+## 0.1.0, 0.1.1
 
 - import from Solr schema manager
 - add a field type `text_html_ar` for Arabic in HTML
