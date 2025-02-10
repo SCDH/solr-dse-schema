@@ -53,4 +53,18 @@
         </xsl:copy>
     </xsl:template>
 
+
+    <!-- special fields -->
+    <xsl:template match="field[@name eq '_text_']">
+        <!-- copy existing field -->
+        <xsl:copy-of select="."/>
+        <xsl:text>&#xa;  </xsl:text>
+        <!-- make a new html field -->
+        <xsl:copy>
+            <xsl:attribute name="name" select="replace(@name, 'text', 'html')"/>
+            <xsl:attribute name="type" select="replace(@type, 'text', 'html')"/>
+            <xsl:copy-of select="@* except (@name, @type)"/>
+        </xsl:copy>
+    </xsl:template>
+
 </xsl:stylesheet>
