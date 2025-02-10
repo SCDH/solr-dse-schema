@@ -32,8 +32,32 @@ build the schema for upload.
 make all
 ```
 
+### Uploading the schema
 
-## Contributing
+You can use make to communicate with a Solr instance through its HTTP
+API.
+
+[List config
+sets](https://solr.apache.org/guide/solr/latest/configuration-guide/configsets-api.html#configsets-list)
+(schemas):
+
+```shell
+make ls-configsets
+```
+
+[Upload the
+schema](https://solr.apache.org/guide/solr/latest/configuration-guide/configsets-api.html#configsets-upload):
+
+```shell
+make upload
+```
+
+Per default, a running Solr instance at http://localhost:8983 is
+assumed. You can change this by setting the `SOLR_HOST` and
+`SOLR_PORT` environment variables.
+
+
+### Contributing
 
 A new release is generated on tags with names matching
 `^[0-9]+\.[0-9]+\.[0-9]+`. We use semantic versioning,
