@@ -1,0 +1,61 @@
+variables:
+  ZIP_PACKAGE: "dse-${CI_COMMIT_TAG}.zip"
+
+
+stages:
+  - build
+  - release
+
+
+.release_rules:
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^\d+.\d+.\d+/ # describe how the version tags look like!
+
+
+build:
+  stage: build
+  image: alpine:latest
+  before_script:
+    - apk update
+    - apk add make zip
+  script:
+    - make dse.zip
+  artifacts:
+    paths:
+      - dse.zip
+
+
+upload:
+  stage: release
+  image: curlimages/curl:latest
+  needs:
+    - build
+  rules:
+    - !reference [ .release_rules, rules ]
+  script:
+    - |
+      curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file dse.zip "${PACKAGE_REGISTRY_URL}/${ZIP_PACKAGE}"
+
+
+release:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  rules:
+    - !reference [ .release_rules, rules ]
+  needs:
+    - upload
+  script:
+    - |
+      release-cli create --name "Release $CI_COMMIT_TAG" --tag-name $CI_COMMIT_TAG \
+        --assets-link "{\"name\":\"${ZIP_PACKAGE}\",\"url\":\"${PACKAGE_REGISTRY_URL}/${ZIP_PACKAGE}\"}"
+
+
+release:
+  stage: release
+  script:
+    - echo "Create release"
+  rules:
+    - !reference [ .release_rules, rules ]
+  release:
+    name: 'Solr DSE Schema'
+    tag_name: '$CI_COMMIT_TAG'
