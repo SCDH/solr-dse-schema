@@ -21,7 +21,8 @@ For every language, there are name patterns for dynamic fields:
 
 The simplest way to get the schema is to download the [released zip
 file](../../releases). Then, upload it to your Solr instance via the
-dashboard.
+dashboard or via its [HTTP
+API](https://solr.apache.org/guide/solr/latest/configuration-guide/configsets-api.html).
 
 ## Hacking
 
