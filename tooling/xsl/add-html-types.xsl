@@ -34,13 +34,14 @@
     <xsl:template mode="html-field" match="analyzer[@type eq 'index']">
         <xsl:copy>
             <xsl:copy-of select="@*"/>
+            <xsl:text>&#xa;      </xsl:text>
             <charFilter name="htmlStrip"/>
             <xsl:apply-templates mode="html-field"/>
         </xsl:copy>
     </xsl:template>
 
-
-    <xsl:template match="dynamicField[matches(@type, '^text_')]">
+    <!-- for every dynamic text field, make a dynamic html field -->
+    <xsl:template match="dynamicField[matches(@type, '^text_') and matches(@name, 'txt')]">
         <!-- copy the existing dynamic field -->
         <xsl:copy-of select="."/>
         <xsl:text>&#xa;  </xsl:text>
