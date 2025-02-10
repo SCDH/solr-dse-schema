@@ -5,7 +5,7 @@ This project provides a Solr schema for digital scholarly editions (DSEs).
 ## Getting started
 
 The simplest way to get the schema is to download the [released zip
-file](-/releases). Then, upload it to your Solr instance via the
+file](../../releases). Then, upload it to your Solr instance via the
 dashboard.
 
 ## Hacking
