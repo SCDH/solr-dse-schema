@@ -218,6 +218,7 @@
       <filter name="lowercase"/>
       <filter name="stop" format="snowball" ignoreCase="true" words="lang/stopwords_de.txt"/>
       <filter name="germanNormalization"/>
+      <filter name="icuFolding"/>
       <filter name="germanLightStem"/>
     </analyzer>
   </fieldType>
@@ -228,6 +229,7 @@
       <filter name="lowercase"/>
       <filter name="stop" format="snowball" ignoreCase="true" words="lang/stopwords_de.txt"/>
       <filter name="germanNormalization"/>
+      <filter name="icuFolding"/>
       <filter name="germanLightStem"/>
     </analyzer>
     <analyzer type="query">
@@ -235,6 +237,7 @@
       <filter name="lowercase"/>
       <filter name="stop" format="snowball" ignoreCase="true" words="lang/stopwords_de.txt"/>
       <filter name="germanNormalization"/>
+      <filter name="icuFolding"/>
       <filter name="germanLightStem"/>
     </analyzer>
   </fieldType>
