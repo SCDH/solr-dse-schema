@@ -68,7 +68,7 @@
   <fieldType name="rank" class="solr.RankField"/>
   <fieldType name="string" class="solr.StrField" sortMissingLast="true"/>
   <fieldType name="strings" class="solr.StrField" sortMissingLast="true" multiValued="true"/>
-  <fieldType name="text_ar" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_ar" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -94,7 +94,7 @@
       <filter name="arabicStem"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_bg" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_bg" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -117,7 +117,7 @@
       <filter name="bulgarianStem"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_ca" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_ca" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter articles="lang/contractions_ca.txt" name="elision" ignoreCase="true"/>
@@ -143,7 +143,7 @@
       <filter name="snowballPorter" language="Catalan"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_cjk" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_cjk" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="CJKWidth"/>
@@ -166,7 +166,7 @@
       <filter name="CJKBigram"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_cz" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_cz" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -189,7 +189,7 @@
       <filter name="czechStem"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_da" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_da" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -212,7 +212,7 @@
       <filter name="snowballPorter" language="Danish"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_de" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_de" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -238,7 +238,7 @@
       <filter name="germanLightStem"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_el" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_el" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="greekLowercase"/>
@@ -261,7 +261,7 @@
       <filter name="greekStem"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_en" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_en" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer type="index">
       <tokenizer name="standard"/>
       <filter name="stop" ignoreCase="true" words="lang/stopwords_en.txt"/>
@@ -300,7 +300,7 @@
       <filter name="porterStem"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_en_splitting" class="solr.TextField" autoGeneratePhraseQueries="true" positionIncrementGap="100">
+  <fieldType name="text_en_splitting" class="solr.TextField" autoGeneratePhraseQueries="true" positionIncrementGap="100" multiValued="true">
     <analyzer type="index">
       <tokenizer name="whitespace"/>
       <filter name="stop" ignoreCase="true" words="lang/stopwords_en.txt"/>
@@ -341,7 +341,7 @@
       <filter name="porterStem"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_en_splitting_tight" class="solr.TextField" autoGeneratePhraseQueries="true" positionIncrementGap="100">
+  <fieldType name="text_en_splitting_tight" class="solr.TextField" autoGeneratePhraseQueries="true" positionIncrementGap="100" multiValued="true">
     <analyzer type="index">
       <tokenizer name="whitespace"/>
       <filter name="synonymGraph" expand="false" ignoreCase="true" synonyms="synonyms.txt"/>
@@ -388,7 +388,7 @@
       <filter name="removeDuplicates"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_es" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_es" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -411,7 +411,7 @@
       <filter name="spanishLightStem"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_et" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_et" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -434,7 +434,7 @@
       <filter name="snowballPorter" language="Estonian"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_eu" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_eu" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -457,7 +457,7 @@
       <filter name="snowballPorter" language="Basque"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_fa" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_fa" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <charFilter name="persian"/>
       <tokenizer name="standard"/>
@@ -486,7 +486,7 @@
       <filter name="stop" ignoreCase="true" words="lang/stopwords_fa.txt"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_fi" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_fi" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -509,7 +509,7 @@
       <filter name="snowballPorter" language="Finnish"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_fr" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_fr" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter articles="lang/contractions_fr.txt" name="elision" ignoreCase="true"/>
@@ -535,7 +535,7 @@
       <filter name="frenchLightStem"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_ga" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_ga" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter articles="lang/contractions_ga.txt" name="elision" ignoreCase="true"/>
@@ -618,7 +618,7 @@
       <filter name="lowercase"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_general_rev" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_general_rev" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer type="index">
       <tokenizer name="standard"/>
       <filter name="stop" ignoreCase="true" words="stopwords.txt"/>
@@ -647,7 +647,7 @@
       <filter name="lowercase"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_gl" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_gl" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -670,7 +670,7 @@
       <filter name="galicianStem"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_hi" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_hi" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -699,7 +699,7 @@
       <filter name="hindiStem"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_hu" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_hu" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -722,7 +722,7 @@
       <filter name="snowballPorter" language="Hungarian"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_hy" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_hy" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -745,7 +745,7 @@
       <filter name="snowballPorter" language="Armenian"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_id" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_id" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -768,7 +768,7 @@
       <filter name="indonesianStem" stemDerivational="true"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_it" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_it" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter articles="lang/contractions_it.txt" name="elision" ignoreCase="true"/>
@@ -794,7 +794,7 @@
       <filter name="italianLightStem"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_ja" class="solr.TextField" autoGeneratePhraseQueries="false" positionIncrementGap="100">
+  <fieldType name="text_ja" class="solr.TextField" autoGeneratePhraseQueries="false" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="japanese" mode="search"/>
       <filter name="japaneseBaseForm"/>
@@ -826,7 +826,7 @@
       <filter name="lowercase"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_ko" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_ko" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer outputUnknownUnigrams="false" name="korean" decompoundMode="discard"/>
       <filter name="koreanPartOfSpeechStop"/>
@@ -849,7 +849,7 @@
       <filter name="lowercase"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_lv" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_lv" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -872,7 +872,7 @@
       <filter name="latvianStem"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_nl" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_nl" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -898,7 +898,7 @@
       <filter name="snowballPorter" language="Dutch"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_no" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_no" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -921,7 +921,7 @@
       <filter name="snowballPorter" language="Norwegian"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_pt" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_pt" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -944,7 +944,7 @@
       <filter name="portugueseLightStem"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_ro" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_ro" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -967,7 +967,7 @@
       <filter name="snowballPorter" language="Romanian"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_ru" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_ru" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -990,7 +990,7 @@
       <filter name="snowballPorter" language="Russian"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_sv" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_sv" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="lowercase"/>
@@ -1013,7 +1013,7 @@
       <filter name="snowballPorter" language="Swedish"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_th" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_th" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="thai"/>
       <filter name="lowercase"/>
@@ -1033,7 +1033,7 @@
       <filter name="stop" ignoreCase="true" words="lang/stopwords_th.txt"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_tr" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_tr" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="standard"/>
       <filter name="turkishLowercase"/>
@@ -1056,7 +1056,7 @@
       <filter name="snowballPorter" language="Turkish"/>
     </analyzer>
   </fieldType>
-  <fieldType name="text_ws" class="solr.TextField" positionIncrementGap="100">
+  <fieldType name="text_ws" class="solr.TextField" positionIncrementGap="100" multiValued="true">
     <analyzer>
       <tokenizer name="whitespace"/>
     </analyzer>

@@ -1,5 +1,9 @@
 # Changes
 
+## 0.3.0
+
+- all `text_LANG` field types are now multi valued types
+
 ## 0.2.0
 
 - add a `html_LANG` field type for every `text_LANG` field type
