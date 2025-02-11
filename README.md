@@ -25,9 +25,9 @@ dashboard or via its [HTTP
 API](https://solr.apache.org/guide/solr/latest/configuration-guide/configsets-api.html).
 
 This schema uses Solr
-[modules](https://solr.apache.org/guide/solr/latest/configuration-guide/solr-modules.html)
+[modules](https://solr.apache.org/guide/solr/latest/configuration-guide/solr-modules.html),
 formerly known as contrib. They are not available by default. The
-simples way to make the required modules available is by setting the
+simplest way to make the required modules available is by setting the
 `SOLR_MODULES` environment variable before starting up the Solr
 instance.
 
