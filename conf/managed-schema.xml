@@ -225,6 +225,7 @@
     <analyzer type="index">
       <charFilter name="htmlStrip"/>
       <tokenizer name="standard"/>
+      <filter name="icuFolding"/>
       <filter name="lowercase"/>
       <filter name="stop" format="snowball" ignoreCase="true" words="lang/stopwords_de.txt"/>
       <filter name="germanNormalization"/>
