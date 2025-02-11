@@ -218,6 +218,7 @@
       <filter name="lowercase"/>
       <filter name="stop" format="snowball" ignoreCase="true" words="lang/stopwords_de.txt"/>
       <filter name="germanNormalization"/>
+      <filter name="icuFolding"/>
       <filter name="germanLightStem"/>
     </analyzer>
   </fieldType>
@@ -225,10 +226,10 @@
     <analyzer type="index">
       <charFilter name="htmlStrip"/>
       <tokenizer name="standard"/>
-      <filter name="icuFolding"/>
       <filter name="lowercase"/>
       <filter name="stop" format="snowball" ignoreCase="true" words="lang/stopwords_de.txt"/>
       <filter name="germanNormalization"/>
+      <filter name="icuFolding"/>
       <filter name="germanLightStem"/>
     </analyzer>
     <analyzer type="query">
@@ -236,6 +237,7 @@
       <filter name="lowercase"/>
       <filter name="stop" format="snowball" ignoreCase="true" words="lang/stopwords_de.txt"/>
       <filter name="germanNormalization"/>
+      <filter name="icuFolding"/>
       <filter name="germanLightStem"/>
     </analyzer>
   </fieldType>
