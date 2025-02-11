@@ -1,5 +1,8 @@
 # Changes
 
+- add `icuFolding` filter to german text and html field types. This
+  makes Solr handle the long s ſ as users would expect.
+
 ## 0.3.0
 
 - all `text_LANG` field types are now multi valued types
