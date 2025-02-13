@@ -679,7 +679,6 @@
   <initParams path="/update/**,/query,/select,/spell">
     <lst name="defaults">
       <str name="df">_text_</str>
-      <str name="update.chain">strip-html</str>
     </lst>
   </initParams>
 
