@@ -679,6 +679,7 @@
   <initParams path="/update/**,/query,/select,/spell">
     <lst name="defaults">
       <str name="df">_text_</str>
+      <str name="update.chain">strip-html</str>
     </lst>
   </initParams>
 
@@ -947,6 +948,24 @@
     <processor class="solr.LogUpdateProcessorFactory"/>
     <processor class="solr.DistributedUpdateProcessorFactory"/>
     <processor class="solr.RunUpdateProcessorFactory"/>
+  </updateRequestProcessorChain>
+  
+  <!-- strip tags in fields named *_hts* and all*
+  
+  See:
+  https://solr.apache.org/docs/8_5_0/solr-core/org/apache/solr/update/processor/FieldMutatingUpdateProcessorFactory.html
+  -->
+  <updateRequestProcessorChain name="strip-html" default="${update.autoCreateFields:true}"
+    processor="uuid,remove-blank,field-name-mutating,max-fields,parse-boolean,parse-long,parse-double,parse-date,add-schema-fields">
+    <processor class="solr.HTMLStripFieldUpdateProcessorFactory">
+      <str name="fieldRegex">.*_hts_.*</str>
+      <str name="fieldRegex">.*_txt_.*</str>
+      <str name="fieldRegex">all_.*</str>
+      <str name="fieldName">all-tokens</str>
+    </processor>
+    <processor class="solr.LogUpdateProcessorFactory" />
+    <processor class="solr.DistributedUpdateProcessorFactory"/>
+    <processor class="solr.RunUpdateProcessorFactory" />
   </updateRequestProcessorChain>
 
   <!-- Deduplication
