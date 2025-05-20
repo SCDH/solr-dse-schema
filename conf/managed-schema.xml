@@ -1201,7 +1201,7 @@
   <dynamicField name="*_txt_de" type="text_de" indexed="true" stored="true"/>
   <dynamicField name="*_htm_de" type="html_de" indexed="true" stored="true"/>
   <dynamicField name="*_hts_de" type="text_de" indexed="true" stored="true"/>
-  <copyField source="*_htm_de" dest="*_hts_de"/>
+  <!--copyField source="*_htm_de" dest="*_hts_de"/-->
   <field name="all_de" type="text_de" indexed="true" stored="true"/>
   <copyField source="*_txt_de" dest="all_de"/>
   <copyField source="*_htm_de" dest="all_de"/>

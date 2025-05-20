@@ -946,10 +946,12 @@
   https://solr.apache.org/docs/8_5_0/solr-core/org/apache/solr/update/processor/FieldMutatingUpdateProcessorFactory.html
   -->
   <updateProcessor class="solr.HTMLStripFieldUpdateProcessorFactory" name="strip-tags">
-    <str name="fieldRegex">.*_hts_.*</str>
-    <str name="fieldRegex">.*_txt_.*</str>
-    <str name="fieldRegex">all_.*</str>
-    <str name="fieldName">all-tokens</str>
+    <str name="fieldRegex">^[^_]+_hts_.+$</str>
+  </updateProcessor>
+
+  <updateProcessor class="solr.processor.CloneFieldUpdateProcessorFactory" name="htm-to-hts">
+    <str name="source">html_htm_de</str>
+    <str name="dest">html_hts_de</str>
   </updateProcessor>
 
 
@@ -957,7 +959,7 @@
   <!-- The update.autoCreateFields property can be turned to false to disable schemaless mode -->
   <updateRequestProcessorChain name="add-unknown-fields-to-the-schema"
     default="${update.autoCreateFields:true}"
-    processor="uuid,remove-blank,field-name-mutating,max-fields,parse-boolean,parse-long,parse-double,parse-date,add-schema-fields,strip-tags">
+    processor="uuid,remove-blank,field-name-mutating,max-fields,parse-boolean,parse-long,parse-double,parse-date,add-schema-fields,htm-to-hts,strip-tags">
     <processor class="solr.LogUpdateProcessorFactory"/>
     <processor class="solr.DistributedUpdateProcessorFactory"/>
     <processor class="solr.RunUpdateProcessorFactory"/>
