@@ -1095,343 +1095,159 @@
   <dynamicField name="*_txt_en_split_tight" type="text_en_splitting_tight" indexed="true" stored="true"/>
   <dynamicField name="*_htm_en_split_tight" type="html_en_splitting_tight" indexed="true" stored="true"/>
   <dynamicField name="*_hts_en_split_tight" type="text_en_splitting_tight" indexed="true" stored="true"/>
-  <copyField source="*_htm_en_split_tight" dest="*_hts_en_split_tight"/>
   <field name="all_en_split_tight" type="text_en_splitting_tight" indexed="true" stored="true"/>
-  <copyField source="*_txt_en_split_tight" dest="all_en_split_tight"/>
-  <copyField source="*_htm_en_split_tight" dest="all_en_split_tight"/>
-  <copyField source="*_txt_en_split_tight" dest="all-tokens"/>
-  <copyField source="*_htm_en_split_tight" dest="all-tokens"/>
   <dynamicField name="*_descendent_path" type="descendent_path" indexed="true" stored="true"/>
   <dynamicField name="*_ancestor_path" type="ancestor_path" indexed="true" stored="true"/>
   <dynamicField name="*_txt_en_split" type="text_en_splitting" indexed="true" stored="true"/>
   <dynamicField name="*_htm_en_split" type="html_en_splitting" indexed="true" stored="true"/>
   <dynamicField name="*_hts_en_split" type="text_en_splitting" indexed="true" stored="true"/>
-  <copyField source="*_htm_en_split" dest="*_hts_en_split"/>
   <field name="all_en_split" type="text_en_splitting" indexed="true" stored="true"/>
-  <copyField source="*_txt_en_split" dest="all_en_split"/>
-  <copyField source="*_htm_en_split" dest="all_en_split"/>
-  <copyField source="*_txt_en_split" dest="all-tokens"/>
-  <copyField source="*_htm_en_split" dest="all-tokens"/>
   <dynamicField name="*_txt_sort" type="text_gen_sort" indexed="true" stored="true"/>
   <dynamicField name="*_htm_sort" type="html_gen_sort" indexed="true" stored="true"/>
   <dynamicField name="*_hts_sort" type="text_gen_sort" indexed="true" stored="true"/>
-  <copyField source="*_htm_sort" dest="*_hts_sort"/>
   <field name="all_sort" type="text_gen_sort" indexed="true" stored="true"/>
-  <copyField source="*_txt_sort" dest="all_sort"/>
-  <copyField source="*_htm_sort" dest="all_sort"/>
-  <copyField source="*_txt_sort" dest="all-tokens"/>
-  <copyField source="*_htm_sort" dest="all-tokens"/>
   <dynamicField name="ignored_*" type="ignored"/>
   <dynamicField name="*_txt_rev" type="text_general_rev" indexed="true" stored="true"/>
   <dynamicField name="*_htm_rev" type="html_general_rev" indexed="true" stored="true"/>
   <dynamicField name="*_hts_rev" type="text_general_rev" indexed="true" stored="true"/>
-  <copyField source="*_htm_rev" dest="*_hts_rev"/>
   <field name="all_rev" type="text_general_rev" indexed="true" stored="true"/>
-  <copyField source="*_txt_rev" dest="all_rev"/>
-  <copyField source="*_htm_rev" dest="all_rev"/>
-  <copyField source="*_txt_rev" dest="all-tokens"/>
-  <copyField source="*_htm_rev" dest="all-tokens"/>
   <dynamicField name="*_phon_en" type="phonetic_en" indexed="true" stored="true"/>
   <dynamicField name="*_s_lower" type="lowercase" indexed="true" stored="true"/>
   <dynamicField name="*_txt_cjk" type="text_cjk" indexed="true" stored="true"/>
   <dynamicField name="*_htm_cjk" type="html_cjk" indexed="true" stored="true"/>
   <dynamicField name="*_hts_cjk" type="text_cjk" indexed="true" stored="true"/>
-  <copyField source="*_htm_cjk" dest="*_hts_cjk"/>
   <field name="all_cjk" type="text_cjk" indexed="true" stored="true"/>
-  <copyField source="*_txt_cjk" dest="all_cjk"/>
-  <copyField source="*_htm_cjk" dest="all_cjk"/>
-  <copyField source="*_txt_cjk" dest="all-tokens"/>
-  <copyField source="*_htm_cjk" dest="all-tokens"/>
   <dynamicField name="random_*" type="random"/>
   <dynamicField name="*_t_sort" type="text_gen_sort" multiValued="false" indexed="true" stored="true"/>
   <dynamicField name="*_txt_en" type="text_en" indexed="true" stored="true"/>
   <dynamicField name="*_htm_en" type="html_en" indexed="true" stored="true"/>
   <dynamicField name="*_hts_en" type="text_en" indexed="true" stored="true"/>
-  <copyField source="*_htm_en" dest="*_hts_en"/>
   <field name="all_en" type="text_en" indexed="true" stored="true"/>
-  <copyField source="*_txt_en" dest="all_en"/>
-  <copyField source="*_htm_en" dest="all_en"/>
-  <copyField source="*_txt_en" dest="all-tokens"/>
-  <copyField source="*_htm_en" dest="all-tokens"/>
   <dynamicField name="*_txt_ar" type="text_ar" indexed="true" stored="true"/>
   <dynamicField name="*_htm_ar" type="html_ar" indexed="true" stored="true"/>
   <dynamicField name="*_hts_ar" type="text_ar" indexed="true" stored="true"/>
-  <copyField source="*_htm_ar" dest="*_hts_ar"/>
   <field name="all_ar" type="text_ar" indexed="true" stored="true"/>
-  <copyField source="*_txt_ar" dest="all_ar"/>
-  <copyField source="*_htm_ar" dest="all_ar"/>
-  <copyField source="*_txt_ar" dest="all-tokens"/>
-  <copyField source="*_htm_ar" dest="all-tokens"/>
   <dynamicField name="*_txt_bg" type="text_bg" indexed="true" stored="true"/>
   <dynamicField name="*_htm_bg" type="html_bg" indexed="true" stored="true"/>
   <dynamicField name="*_hts_bg" type="text_bg" indexed="true" stored="true"/>
-  <copyField source="*_htm_bg" dest="*_hts_bg"/>
   <field name="all_bg" type="text_bg" indexed="true" stored="true"/>
-  <copyField source="*_txt_bg" dest="all_bg"/>
-  <copyField source="*_htm_bg" dest="all_bg"/>
-  <copyField source="*_txt_bg" dest="all-tokens"/>
-  <copyField source="*_htm_bg" dest="all-tokens"/>
   <dynamicField name="*_txt_ca" type="text_ca" indexed="true" stored="true"/>
   <dynamicField name="*_htm_ca" type="html_ca" indexed="true" stored="true"/>
   <dynamicField name="*_hts_ca" type="text_ca" indexed="true" stored="true"/>
-  <copyField source="*_htm_ca" dest="*_hts_ca"/>
   <field name="all_ca" type="text_ca" indexed="true" stored="true"/>
-  <copyField source="*_txt_ca" dest="all_ca"/>
-  <copyField source="*_htm_ca" dest="all_ca"/>
-  <copyField source="*_txt_ca" dest="all-tokens"/>
-  <copyField source="*_htm_ca" dest="all-tokens"/>
   <dynamicField name="*_txt_cz" type="text_cz" indexed="true" stored="true"/>
   <dynamicField name="*_htm_cz" type="html_cz" indexed="true" stored="true"/>
   <dynamicField name="*_hts_cz" type="text_cz" indexed="true" stored="true"/>
-  <copyField source="*_htm_cz" dest="*_hts_cz"/>
   <field name="all_cz" type="text_cz" indexed="true" stored="true"/>
-  <copyField source="*_txt_cz" dest="all_cz"/>
-  <copyField source="*_htm_cz" dest="all_cz"/>
-  <copyField source="*_txt_cz" dest="all-tokens"/>
-  <copyField source="*_htm_cz" dest="all-tokens"/>
   <dynamicField name="*_txt_da" type="text_da" indexed="true" stored="true"/>
   <dynamicField name="*_htm_da" type="html_da" indexed="true" stored="true"/>
   <dynamicField name="*_hts_da" type="text_da" indexed="true" stored="true"/>
-  <copyField source="*_htm_da" dest="*_hts_da"/>
   <field name="all_da" type="text_da" indexed="true" stored="true"/>
-  <copyField source="*_txt_da" dest="all_da"/>
-  <copyField source="*_htm_da" dest="all_da"/>
-  <copyField source="*_txt_da" dest="all-tokens"/>
-  <copyField source="*_htm_da" dest="all-tokens"/>
   <dynamicField name="*_txt_de" type="text_de" indexed="true" stored="true"/>
   <dynamicField name="*_htm_de" type="html_de" indexed="true" stored="true"/>
   <dynamicField name="*_hts_de" type="text_de" indexed="true" stored="true"/>
   <!--copyField source="*_htm_de" dest="*_hts_de"/-->
   <field name="all_de" type="text_de" indexed="true" stored="true"/>
-  <copyField source="*_txt_de" dest="all_de"/>
-  <copyField source="*_htm_de" dest="all_de"/>
-  <copyField source="*_txt_de" dest="all-tokens"/>
-  <copyField source="*_htm_de" dest="all-tokens"/>
   <dynamicField name="*_txt_el" type="text_el" indexed="true" stored="true"/>
   <dynamicField name="*_htm_el" type="html_el" indexed="true" stored="true"/>
   <dynamicField name="*_hts_el" type="text_el" indexed="true" stored="true"/>
-  <copyField source="*_htm_el" dest="*_hts_el"/>
   <field name="all_el" type="text_el" indexed="true" stored="true"/>
-  <copyField source="*_txt_el" dest="all_el"/>
-  <copyField source="*_htm_el" dest="all_el"/>
-  <copyField source="*_txt_el" dest="all-tokens"/>
-  <copyField source="*_htm_el" dest="all-tokens"/>
   <dynamicField name="*_txt_es" type="text_es" indexed="true" stored="true"/>
   <dynamicField name="*_htm_es" type="html_es" indexed="true" stored="true"/>
   <dynamicField name="*_hts_es" type="text_es" indexed="true" stored="true"/>
-  <copyField source="*_htm_es" dest="*_hts_es"/>
   <field name="all_es" type="text_es" indexed="true" stored="true"/>
-  <copyField source="*_txt_es" dest="all_es"/>
-  <copyField source="*_htm_es" dest="all_es"/>
-  <copyField source="*_txt_es" dest="all-tokens"/>
-  <copyField source="*_htm_es" dest="all-tokens"/>
   <dynamicField name="*_txt_et" type="text_et" indexed="true" stored="true"/>
   <dynamicField name="*_htm_et" type="html_et" indexed="true" stored="true"/>
   <dynamicField name="*_hts_et" type="text_et" indexed="true" stored="true"/>
-  <copyField source="*_htm_et" dest="*_hts_et"/>
   <field name="all_et" type="text_et" indexed="true" stored="true"/>
-  <copyField source="*_txt_et" dest="all_et"/>
-  <copyField source="*_htm_et" dest="all_et"/>
-  <copyField source="*_txt_et" dest="all-tokens"/>
-  <copyField source="*_htm_et" dest="all-tokens"/>
   <dynamicField name="*_txt_eu" type="text_eu" indexed="true" stored="true"/>
   <dynamicField name="*_htm_eu" type="html_eu" indexed="true" stored="true"/>
   <dynamicField name="*_hts_eu" type="text_eu" indexed="true" stored="true"/>
-  <copyField source="*_htm_eu" dest="*_hts_eu"/>
   <field name="all_eu" type="text_eu" indexed="true" stored="true"/>
-  <copyField source="*_txt_eu" dest="all_eu"/>
-  <copyField source="*_htm_eu" dest="all_eu"/>
-  <copyField source="*_txt_eu" dest="all-tokens"/>
-  <copyField source="*_htm_eu" dest="all-tokens"/>
   <dynamicField name="*_txt_fa" type="text_fa" indexed="true" stored="true"/>
   <dynamicField name="*_htm_fa" type="html_fa" indexed="true" stored="true"/>
   <dynamicField name="*_hts_fa" type="text_fa" indexed="true" stored="true"/>
-  <copyField source="*_htm_fa" dest="*_hts_fa"/>
   <field name="all_fa" type="text_fa" indexed="true" stored="true"/>
-  <copyField source="*_txt_fa" dest="all_fa"/>
-  <copyField source="*_htm_fa" dest="all_fa"/>
-  <copyField source="*_txt_fa" dest="all-tokens"/>
-  <copyField source="*_htm_fa" dest="all-tokens"/>
   <dynamicField name="*_txt_fi" type="text_fi" indexed="true" stored="true"/>
   <dynamicField name="*_htm_fi" type="html_fi" indexed="true" stored="true"/>
   <dynamicField name="*_hts_fi" type="text_fi" indexed="true" stored="true"/>
-  <copyField source="*_htm_fi" dest="*_hts_fi"/>
   <field name="all_fi" type="text_fi" indexed="true" stored="true"/>
-  <copyField source="*_txt_fi" dest="all_fi"/>
-  <copyField source="*_htm_fi" dest="all_fi"/>
-  <copyField source="*_txt_fi" dest="all-tokens"/>
-  <copyField source="*_htm_fi" dest="all-tokens"/>
   <dynamicField name="*_txt_fr" type="text_fr" indexed="true" stored="true"/>
   <dynamicField name="*_htm_fr" type="html_fr" indexed="true" stored="true"/>
   <dynamicField name="*_hts_fr" type="text_fr" indexed="true" stored="true"/>
-  <copyField source="*_htm_fr" dest="*_hts_fr"/>
   <field name="all_fr" type="text_fr" indexed="true" stored="true"/>
-  <copyField source="*_txt_fr" dest="all_fr"/>
-  <copyField source="*_htm_fr" dest="all_fr"/>
-  <copyField source="*_txt_fr" dest="all-tokens"/>
-  <copyField source="*_htm_fr" dest="all-tokens"/>
   <dynamicField name="*_txt_ga" type="text_ga" indexed="true" stored="true"/>
   <dynamicField name="*_htm_ga" type="html_ga" indexed="true" stored="true"/>
   <dynamicField name="*_hts_ga" type="text_ga" indexed="true" stored="true"/>
-  <copyField source="*_htm_ga" dest="*_hts_ga"/>
   <field name="all_ga" type="text_ga" indexed="true" stored="true"/>
-  <copyField source="*_txt_ga" dest="all_ga"/>
-  <copyField source="*_htm_ga" dest="all_ga"/>
-  <copyField source="*_txt_ga" dest="all-tokens"/>
-  <copyField source="*_htm_ga" dest="all-tokens"/>
   <dynamicField name="*_txt_gl" type="text_gl" indexed="true" stored="true"/>
   <dynamicField name="*_htm_gl" type="html_gl" indexed="true" stored="true"/>
   <dynamicField name="*_hts_gl" type="text_gl" indexed="true" stored="true"/>
-  <copyField source="*_htm_gl" dest="*_hts_gl"/>
   <field name="all_gl" type="text_gl" indexed="true" stored="true"/>
-  <copyField source="*_txt_gl" dest="all_gl"/>
-  <copyField source="*_htm_gl" dest="all_gl"/>
-  <copyField source="*_txt_gl" dest="all-tokens"/>
-  <copyField source="*_htm_gl" dest="all-tokens"/>
   <dynamicField name="*_txt_hi" type="text_hi" indexed="true" stored="true"/>
   <dynamicField name="*_htm_hi" type="html_hi" indexed="true" stored="true"/>
   <dynamicField name="*_hts_hi" type="text_hi" indexed="true" stored="true"/>
-  <copyField source="*_htm_hi" dest="*_hts_hi"/>
   <field name="all_hi" type="text_hi" indexed="true" stored="true"/>
-  <copyField source="*_txt_hi" dest="all_hi"/>
-  <copyField source="*_htm_hi" dest="all_hi"/>
-  <copyField source="*_txt_hi" dest="all-tokens"/>
-  <copyField source="*_htm_hi" dest="all-tokens"/>
   <dynamicField name="*_txt_hu" type="text_hu" indexed="true" stored="true"/>
   <dynamicField name="*_htm_hu" type="html_hu" indexed="true" stored="true"/>
   <dynamicField name="*_hts_hu" type="text_hu" indexed="true" stored="true"/>
-  <copyField source="*_htm_hu" dest="*_hts_hu"/>
   <field name="all_hu" type="text_hu" indexed="true" stored="true"/>
-  <copyField source="*_txt_hu" dest="all_hu"/>
-  <copyField source="*_htm_hu" dest="all_hu"/>
-  <copyField source="*_txt_hu" dest="all-tokens"/>
-  <copyField source="*_htm_hu" dest="all-tokens"/>
   <dynamicField name="*_txt_hy" type="text_hy" indexed="true" stored="true"/>
   <dynamicField name="*_htm_hy" type="html_hy" indexed="true" stored="true"/>
   <dynamicField name="*_hts_hy" type="text_hy" indexed="true" stored="true"/>
-  <copyField source="*_htm_hy" dest="*_hts_hy"/>
   <field name="all_hy" type="text_hy" indexed="true" stored="true"/>
-  <copyField source="*_txt_hy" dest="all_hy"/>
-  <copyField source="*_htm_hy" dest="all_hy"/>
-  <copyField source="*_txt_hy" dest="all-tokens"/>
-  <copyField source="*_htm_hy" dest="all-tokens"/>
   <dynamicField name="*_txt_id" type="text_id" indexed="true" stored="true"/>
   <dynamicField name="*_htm_id" type="html_id" indexed="true" stored="true"/>
   <dynamicField name="*_hts_id" type="text_id" indexed="true" stored="true"/>
-  <copyField source="*_htm_id" dest="*_hts_id"/>
   <field name="all_id" type="text_id" indexed="true" stored="true"/>
-  <copyField source="*_txt_id" dest="all_id"/>
-  <copyField source="*_htm_id" dest="all_id"/>
-  <copyField source="*_txt_id" dest="all-tokens"/>
-  <copyField source="*_htm_id" dest="all-tokens"/>
   <dynamicField name="*_txt_it" type="text_it" indexed="true" stored="true"/>
   <dynamicField name="*_htm_it" type="html_it" indexed="true" stored="true"/>
   <dynamicField name="*_hts_it" type="text_it" indexed="true" stored="true"/>
-  <copyField source="*_htm_it" dest="*_hts_it"/>
   <field name="all_it" type="text_it" indexed="true" stored="true"/>
-  <copyField source="*_txt_it" dest="all_it"/>
-  <copyField source="*_htm_it" dest="all_it"/>
-  <copyField source="*_txt_it" dest="all-tokens"/>
-  <copyField source="*_htm_it" dest="all-tokens"/>
   <dynamicField name="*_txt_ja" type="text_ja" indexed="true" stored="true"/>
   <dynamicField name="*_htm_ja" type="html_ja" indexed="true" stored="true"/>
   <dynamicField name="*_hts_ja" type="text_ja" indexed="true" stored="true"/>
-  <copyField source="*_htm_ja" dest="*_hts_ja"/>
   <field name="all_ja" type="text_ja" indexed="true" stored="true"/>
-  <copyField source="*_txt_ja" dest="all_ja"/>
-  <copyField source="*_htm_ja" dest="all_ja"/>
-  <copyField source="*_txt_ja" dest="all-tokens"/>
-  <copyField source="*_htm_ja" dest="all-tokens"/>
   <dynamicField name="*_txt_ko" type="text_ko" indexed="true" stored="true"/>
   <dynamicField name="*_htm_ko" type="html_ko" indexed="true" stored="true"/>
   <dynamicField name="*_hts_ko" type="text_ko" indexed="true" stored="true"/>
-  <copyField source="*_htm_ko" dest="*_hts_ko"/>
   <field name="all_ko" type="text_ko" indexed="true" stored="true"/>
-  <copyField source="*_txt_ko" dest="all_ko"/>
-  <copyField source="*_htm_ko" dest="all_ko"/>
-  <copyField source="*_txt_ko" dest="all-tokens"/>
-  <copyField source="*_htm_ko" dest="all-tokens"/>
   <dynamicField name="*_txt_lv" type="text_lv" indexed="true" stored="true"/>
   <dynamicField name="*_htm_lv" type="html_lv" indexed="true" stored="true"/>
   <dynamicField name="*_hts_lv" type="text_lv" indexed="true" stored="true"/>
-  <copyField source="*_htm_lv" dest="*_hts_lv"/>
   <field name="all_lv" type="text_lv" indexed="true" stored="true"/>
-  <copyField source="*_txt_lv" dest="all_lv"/>
-  <copyField source="*_htm_lv" dest="all_lv"/>
-  <copyField source="*_txt_lv" dest="all-tokens"/>
-  <copyField source="*_htm_lv" dest="all-tokens"/>
   <dynamicField name="*_txt_nl" type="text_nl" indexed="true" stored="true"/>
   <dynamicField name="*_htm_nl" type="html_nl" indexed="true" stored="true"/>
   <dynamicField name="*_hts_nl" type="text_nl" indexed="true" stored="true"/>
-  <copyField source="*_htm_nl" dest="*_hts_nl"/>
   <field name="all_nl" type="text_nl" indexed="true" stored="true"/>
-  <copyField source="*_txt_nl" dest="all_nl"/>
-  <copyField source="*_htm_nl" dest="all_nl"/>
-  <copyField source="*_txt_nl" dest="all-tokens"/>
-  <copyField source="*_htm_nl" dest="all-tokens"/>
   <dynamicField name="*_txt_no" type="text_no" indexed="true" stored="true"/>
   <dynamicField name="*_htm_no" type="html_no" indexed="true" stored="true"/>
   <dynamicField name="*_hts_no" type="text_no" indexed="true" stored="true"/>
-  <copyField source="*_htm_no" dest="*_hts_no"/>
   <field name="all_no" type="text_no" indexed="true" stored="true"/>
-  <copyField source="*_txt_no" dest="all_no"/>
-  <copyField source="*_htm_no" dest="all_no"/>
-  <copyField source="*_txt_no" dest="all-tokens"/>
-  <copyField source="*_htm_no" dest="all-tokens"/>
   <dynamicField name="*_txt_pt" type="text_pt" indexed="true" stored="true"/>
   <dynamicField name="*_htm_pt" type="html_pt" indexed="true" stored="true"/>
   <dynamicField name="*_hts_pt" type="text_pt" indexed="true" stored="true"/>
-  <copyField source="*_htm_pt" dest="*_hts_pt"/>
   <field name="all_pt" type="text_pt" indexed="true" stored="true"/>
-  <copyField source="*_txt_pt" dest="all_pt"/>
-  <copyField source="*_htm_pt" dest="all_pt"/>
-  <copyField source="*_txt_pt" dest="all-tokens"/>
-  <copyField source="*_htm_pt" dest="all-tokens"/>
   <dynamicField name="*_txt_ro" type="text_ro" indexed="true" stored="true"/>
   <dynamicField name="*_htm_ro" type="html_ro" indexed="true" stored="true"/>
   <dynamicField name="*_hts_ro" type="text_ro" indexed="true" stored="true"/>
-  <copyField source="*_htm_ro" dest="*_hts_ro"/>
   <field name="all_ro" type="text_ro" indexed="true" stored="true"/>
-  <copyField source="*_txt_ro" dest="all_ro"/>
-  <copyField source="*_htm_ro" dest="all_ro"/>
-  <copyField source="*_txt_ro" dest="all-tokens"/>
-  <copyField source="*_htm_ro" dest="all-tokens"/>
   <dynamicField name="*_txt_ru" type="text_ru" indexed="true" stored="true"/>
   <dynamicField name="*_htm_ru" type="html_ru" indexed="true" stored="true"/>
   <dynamicField name="*_hts_ru" type="text_ru" indexed="true" stored="true"/>
-  <copyField source="*_htm_ru" dest="*_hts_ru"/>
   <field name="all_ru" type="text_ru" indexed="true" stored="true"/>
-  <copyField source="*_txt_ru" dest="all_ru"/>
-  <copyField source="*_htm_ru" dest="all_ru"/>
-  <copyField source="*_txt_ru" dest="all-tokens"/>
-  <copyField source="*_htm_ru" dest="all-tokens"/>
   <dynamicField name="*_txt_sv" type="text_sv" indexed="true" stored="true"/>
   <dynamicField name="*_htm_sv" type="html_sv" indexed="true" stored="true"/>
   <dynamicField name="*_hts_sv" type="text_sv" indexed="true" stored="true"/>
-  <copyField source="*_htm_sv" dest="*_hts_sv"/>
   <field name="all_sv" type="text_sv" indexed="true" stored="true"/>
-  <copyField source="*_txt_sv" dest="all_sv"/>
-  <copyField source="*_htm_sv" dest="all_sv"/>
-  <copyField source="*_txt_sv" dest="all-tokens"/>
-  <copyField source="*_htm_sv" dest="all-tokens"/>
   <dynamicField name="*_txt_th" type="text_th" indexed="true" stored="true"/>
   <dynamicField name="*_htm_th" type="html_th" indexed="true" stored="true"/>
   <dynamicField name="*_hts_th" type="text_th" indexed="true" stored="true"/>
-  <copyField source="*_htm_th" dest="*_hts_th"/>
   <field name="all_th" type="text_th" indexed="true" stored="true"/>
-  <copyField source="*_txt_th" dest="all_th"/>
-  <copyField source="*_htm_th" dest="all_th"/>
-  <copyField source="*_txt_th" dest="all-tokens"/>
-  <copyField source="*_htm_th" dest="all-tokens"/>
   <dynamicField name="*_txt_tr" type="text_tr" indexed="true" stored="true"/>
   <dynamicField name="*_htm_tr" type="html_tr" indexed="true" stored="true"/>
   <dynamicField name="*_hts_tr" type="text_tr" indexed="true" stored="true"/>
-  <copyField source="*_htm_tr" dest="*_hts_tr"/>
   <field name="all_tr" type="text_tr" indexed="true" stored="true"/>
-  <copyField source="*_txt_tr" dest="all_tr"/>
-  <copyField source="*_htm_tr" dest="all_tr"/>
-  <copyField source="*_txt_tr" dest="all-tokens"/>
-  <copyField source="*_htm_tr" dest="all-tokens"/>
   <dynamicField name="*_point" type="point" indexed="true" stored="true"/>
   <dynamicField name="*_srpt" type="location_rpt" indexed="true" stored="true"/>
   <dynamicField name="attr_*" type="text_general" multiValued="true" indexed="true" stored="true"/>
@@ -1439,12 +1255,7 @@
   <dynamicField name="*_txt" type="text_general" indexed="true" stored="true"/>
   <dynamicField name="*_htm" type="html_general" indexed="true" stored="true"/>
   <dynamicField name="*_hts" type="text_general" indexed="true" stored="true"/>
-  <copyField source="*_htm" dest="*_hts"/>
   <field name="all" type="text_general" indexed="true" stored="true"/>
-  <copyField source="*_txt" dest="all"/>
-  <copyField source="*_htm" dest="all"/>
-  <copyField source="*_txt" dest="all-tokens"/>
-  <copyField source="*_htm" dest="all-tokens"/>
   <dynamicField name="*_str" type="strings" docValues="true" indexed="false" stored="false" useDocValuesAsStored="false"/>
   <dynamicField name="*_dpf" type="delimited_payloads_float" indexed="true" stored="true"/>
   <dynamicField name="*_dpi" type="delimited_payloads_int" indexed="true" stored="true"/>

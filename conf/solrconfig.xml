@@ -949,17 +949,32 @@
     <str name="fieldRegex">^[^_]+_hts_.+$</str>
   </updateProcessor>
 
-  <updateProcessor class="solr.processor.CloneFieldUpdateProcessorFactory" name="htm-to-hts">
-    <str name="source">html_htm_de</str>
-    <str name="dest">html_hts_de</str>
+  <!-- normalize space in *_hts_LANG fields -->
+  <updateProcessor class="solr.RegexReplaceProcessorFactory" name="normalize-space">
+    <str name="fieldRegex">^[^_]+_hts_.+$</str>
+    <str name="pattern">\s+</str>
+    <str name="replacement"> </str>
+    <str name="literalReplacement">true</str>
   </updateProcessor>
+
+  <!-- strip leading and trailing whitespace -->
+  <updateProcessor class="solr.TrimFieldUpdateProcessorFactory" name="strip-space">
+    <str name="fieldRegex">^[^_]+_hts_.+$</str>
+  </updateProcessor>
+
+  <!-- copy *_htm_LANG fields to *_hts_LANG -->
+  <updateProcessor class="solr.processor.CloneFieldUpdateProcessorFactory" name="htm-to-hts">
+    <str name="pattern">^([^_]+)_htm_([a-zA-Z]+)$</str>
+    <str name="replacement">$1_hts_$2</str>
+  </updateProcessor>
+
 
 
 
   <!-- The update.autoCreateFields property can be turned to false to disable schemaless mode -->
   <updateRequestProcessorChain name="add-unknown-fields-to-the-schema"
     default="${update.autoCreateFields:true}"
-    processor="uuid,remove-blank,field-name-mutating,max-fields,parse-boolean,parse-long,parse-double,parse-date,add-schema-fields,htm-to-hts,strip-tags">
+    processor="uuid,remove-blank,field-name-mutating,max-fields,parse-boolean,parse-long,parse-double,parse-date,add-schema-fields,htm-to-hts,strip-tags,normalize-space,strip-space">
     <processor class="solr.LogUpdateProcessorFactory"/>
     <processor class="solr.DistributedUpdateProcessorFactory"/>
     <processor class="solr.RunUpdateProcessorFactory"/>
