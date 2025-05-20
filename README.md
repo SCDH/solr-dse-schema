@@ -16,6 +16,10 @@ For every language, there are name patterns for dynamic fields:
   stripped](https://solr.apache.org/guide/solr/latest/indexing-guide/charfilters.html#solr-htmlstripcharfilterfactory)
   before indexing. After stripping tags, the rest of the pipeline is
   the same as for `*_text_LANG`.
+- `*_hts_LANG` automatically gets the content from the according
+  `*_htm_LANG` field, but HTML tags are stripped and the space is
+  normalized (shrinked) before storing. These fields are well suited
+  for KWIC.
 
 ## Getting started
 
