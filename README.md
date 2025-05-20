@@ -76,3 +76,9 @@ A new release is generated on tags with names matching
 `^[0-9]+\.[0-9]+\.[0-9]+`. We use semantic versioning,
 `Major.Minor.Bugfix`. The build artifacts are uploaded to the package
 registry and linked as release assets.
+
+
+# Further Reading
+
+- Setting up CORS for development: https://laurenthinoul.com/how-to-enable-cors-in-solr/
+

@@ -1,5 +1,10 @@
 # Changes
 
+# 0.5.0
+
+- fixes issues #2 and #3, i.e., it makes the `*_hts_LANG` fields work,
+  which have the content of `*_htm_LANG`, but HTML tags stripped.
+
 # 0.4.0
 
 - add `icuFolding` filter to german text and html field types. This
