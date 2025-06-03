@@ -105,6 +105,8 @@ Then upload the config set. Simply by `make` and the HTTP API:
 make upload
 ```
 
+Create a collection (here named `edition`) that uses the `dse` schema:
+
 ```shell
 curl 'http://localhost:8983/solr/admin/collections?action=CREATE&name=edition&numShards=1&collection.configName=dse'
 ```
