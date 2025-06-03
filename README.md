@@ -39,6 +39,32 @@ instance.
 export SOLR_MODULES=analysis-extras
 ```
 
+### Solr on Docker
+
+```shell
+docker pull solr
+```
+
+#### Standalone
+
+For a *standalone* Solr server with one or multiple cores use `docker run` as follows: 
+
+```shell
+docker run -v "$PWD/docker/solrdata:/var/solr" \
+	   -v "$PWD/docker/configsets/dse:/opt/solr/server/solr/configsets/dse" \
+	   -p 8983:8983 \
+	   -e SOLR_MODULES=analysis-extras \
+	   solr bash -c "precreate-core edition /opt/solr/server/solr/configsets/dse; exec solr -f"
+```
+
+That should give you a Solr instance under
+[localhost:8983](http://localhost:8983) with a core named `edition`
+for which the `dse` schema is configured.
+
+If you want more cores simply add `precreate-core edition2
+/opt/solr/server/solr/configsets/dse;` clauses.
+
+
 
 ## Hacking
 
