@@ -145,4 +145,4 @@ registry and linked as release assets.
 # Further Reading
 
 - Setting up CORS for development: https://laurenthinoul.com/how-to-enable-cors-in-solr/
-
+- Running Solr in docker: https://github.com/docker-solr/docker-solr/issues/188
