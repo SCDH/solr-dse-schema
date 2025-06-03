@@ -1,8 +1,16 @@
 # Solr on Docker
 
-```shell
-docker pull solr
-```
+Requirements:
+
+1. Install `docker` and `docker-compose`
+2. Get the solr docker image from [docker
+   hub](https://hub.docker.com/_/solr?tab=tags):
+	```shell
+	docker pull solr
+	```
+
+The following instructions assume that you are in the root folder of
+this repository.
 
 ## Standalone
 
