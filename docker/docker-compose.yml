@@ -8,16 +8,25 @@ services:
       ZK_HOST: "zoo:2181"
       SOLR_MODULES: "analysis-extras"
     depends_on: [zoo]
-    command:
-      - solr-precreate
-      - editions
-
+    # entrypoint:
+    #   - bash
+    #   - "-c"
+    #   - "whoami; id; precreate-core core0; precreate-core core1; exec solr -f -c"
+    volumes:
+      - solr-data:/var/solr/data
+      
   zoo:
     image: zookeeper:3.9
     networks: [search]
     environment:
       ZOO_4LW_COMMANDS_WHITELIST: "mntr,conf,ruok"
+    volumes:
+      - solr-data:/var/solr/data
 
 networks:
   search:
     driver: bridge
+
+volumes:
+  solr-data:
+    external: true
