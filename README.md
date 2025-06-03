@@ -94,13 +94,14 @@ docker volume create --opt type=tmpfs --opt device=tmpfs --opt o=uid=8983,gid=89
 ```
 
 ```shell
+cd docker
 docker-compose up
 ```
 This should bring up the cluster and with the dashboard on [localhost:8983](http://localhost:8983).
 
 Then upload the config set. Simply by `make` and the HTTP API:
 
-```
+```shell
 make upload
 ```
 
@@ -110,21 +111,21 @@ curl 'http://localhost:8983/solr/admin/collections?action=CREATE&name=edition&nu
 
 Then index your edition data.
 
-```
+```shell
 curl "http://localhost:8983/solr/edition/update?commit=true&overwrite=true" -H "Content-Type: application/json;charset=utf8" --data-binary @MY_DATA.json
 ```
 
 For testing purpose, we can use a set of TEI example files prepared
 for indexing with the `dse` schema:
 
-```
+```shell
 wget https://scdh.zivgitlabpages.uni-muenster.de/tei-processing/tei-examples/solr-html.json
 curl "http://localhost:8983/solr/edition/update?commit=true&overwrite=true" -H "Content-Type: application/json;charset=utf8" --data-binary @solr-html.json
 ```
 
 If you want to inspect the data that Solr writes to the data volume:
 
-```
+```shell
 docker run -v solr-data:/data busybox ll /data
 ```
 
