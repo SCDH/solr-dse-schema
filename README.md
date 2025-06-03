@@ -47,9 +47,12 @@ docker pull solr
 
 #### Standalone
 
+
 For a *standalone* Solr server with one or multiple cores use `docker run` as follows: 
 
 ```shell
+make docker/configsets/dse
+
 docker run -v "$PWD/docker/solrdata:/var/solr" \
 	   -v "$PWD/docker/configsets/dse:/opt/solr/server/solr/configsets/dse" \
 	   -p 8983:8983 \
