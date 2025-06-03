@@ -67,6 +67,37 @@ for which the `dse` schema is configured.
 If you want more cores simply add `precreate-core edition2
 /opt/solr/server/solr/configsets/dse;` clauses.
 
+#### Cloud
+
+Running in cloud mode is a bit more complicated.
+
+```
+docker volume create solr-data
+```
+
+```
+docker-compose up
+```
+
+
+
+If you get an error message like the one below, you have to adjust the
+permissions of the `solrdata` directory which is mounted to the docker
+image as `/var/solr`: `chmod a+w solrdata`.
+
+```
+Cannot write to /var/solr as 8983:8983
+drwxr-xr-x 2 1000 1000 4096 Jun  3 15:20 /var/solr
+```
+
+The above `docker run` only brings up a single standalone Solr
+server. However, in order to upload the `solr-dse-schema` config set
+via the API and to create multiple collections, you will want cloud
+mode.
+
+
+
+
 
 
 ## Hacking
