@@ -2,24 +2,73 @@
 
 Requirements:
 
-1. Install `docker` and `docker-compose`
-2. Get the solr docker image from [docker
-   hub](https://hub.docker.com/_/solr?tab=tags):
-	```shell
-	docker pull solr
-	```
+Install `docker` and `docker-compose`
 
 The following instructions assume that you are in the root folder of
 this repository.
 
 ## Standalone
 
-First make the `dse` configset, so that it can be mounted to the container.
+### Prepare docker mounts
+
+First create a folder, where Solr will write data to. Docker will make
+it accessible as a volume for Solr.
+
+```shell
+mkdir -p docker/solrdata
+```
+
+Then create a folder, which provides the schema. It will also be
+mounted to the docker container. Unpack your schema in it. We are
+using `dse.zip` from the latest [released zip
+file](../../../releases).
+
+```shell
+mkdir -p docker/configsets/dse
+unzip -d docker/configsets/dse dse.zip
+```
+
+Your files under the `docker` folder should look similar:
+
+```shell
+$ tree docker
+docker
+├── configsets
+│   └── dse
+│       ├── configoverlay.json
+│       ├── dse.zip
+│       ├── lang
+│       │   ├── contractions_ca.txt
+│       │   ├── contractions_fr.txt
+.       .   .
+│       │   └── userdict_ja.txt
+│       ├── managed-schema.xml
+│       ├── protwords.txt
+│       ├── solrconfig.xml
+│       ├── stopwords.txt
+│       ├── synonyms.txt
+│       └── zknode.data
+└── solrdata
+```
+
+You can also put other config sets under `docker/configsets`. They
+will be accessible by the folder name.
+
+On a working copy of this repo, you can do the above steps by:
 
 ```shell
 make docker/configsets/dse
 ```
-For a *standalone* Solr server with one or multiple cores use `docker run` as follows:
+### Run docker
+
+Now its time to pull the Solr docker image from [docker
+   hub](https://hub.docker.com/_/solr?tab=tags):
+
+```shell
+docker pull solr
+```
+
+For a *standalone* Solr server with one or multiple cores use `docker run` as follows.
 
 ```shell
 docker run -v "$PWD/docker/solrdata:/var/solr" \
@@ -33,8 +82,22 @@ That should give you a Solr instance under
 [localhost:8983](http://localhost:8983) with a core named `edition`
 for which the `dse` schema is configured.
 
+The two `-v` parameters tell docker to mount the `data` and the
+`configsets` folders under the `docker` folder. `-p 8983:8983` is for
+making the Solr service that listens on port 8983 available on the
+docker host. `-e` sets a environment variables. `solr` is the image
+name (so put a version tag on it if you want). In the above case, we
+do not use the default entry point of the image, which would have been
+the solr binary. Instead we call `bash` inside the container and the
+first call the executable `precreate-core`, which creates a Solr core
+named `edition` and sets up the `dse` configset (schema) by given its
+path (cf. the second `-v ...` parameter). Only after that, we execute
+`solr` in the foreground.
+
 If you want more cores simply add `precreate-core CORE_NAME
-/opt/solr/server/solr/configsets/dse;` clauses.
+/opt/solr/server/solr/configsets/dse;` clauses. The path to the
+configset is optional. If you leave it, the default configset will be
+used for the core.
 
 If you get an error message like the one below, you have to adjust the
 permissions of the `solrdata` directory which is mounted to the docker
@@ -46,6 +109,21 @@ Cannot write to /var/solr as 8983:8983
 drwxr-xr-x 2 1000 1000 4096 Jun  3 15:20 /var/solr
 ```
 
+### Index some data
+
+Then index your edition data.
+
+```shell
+curl "http://localhost:8983/solr/edition/update?commit=true&overwrite=true" -H "Content-Type: application/json;charset=utf8" --data-binary @MY_DATA.json
+```
+
+For testing purpose, we can use a set of TEI example files prepared
+for indexing with the `dse` schema:
+
+```shell
+wget https://scdh.zivgitlabpages.uni-muenster.de/tei-processing/tei-examples/solr-html.json
+curl "http://localhost:8983/solr/edition/update?commit=true&overwrite=true" -H "Content-Type: application/json;charset=utf8" --data-binary @solr-html.json
+```
 
 ## Cloud Cluster with Zookeeper
 
@@ -82,14 +160,6 @@ Then index your edition data.
 
 ```shell
 curl "http://localhost:8983/solr/edition/update?commit=true&overwrite=true" -H "Content-Type: application/json;charset=utf8" --data-binary @MY_DATA.json
-```
-
-For testing purpose, we can use a set of TEI example files prepared
-for indexing with the `dse` schema:
-
-```shell
-wget https://scdh.zivgitlabpages.uni-muenster.de/tei-processing/tei-examples/solr-html.json
-curl "http://localhost:8983/solr/edition/update?commit=true&overwrite=true" -H "Content-Type: application/json;charset=utf8" --data-binary @solr-html.json
 ```
 
 If you want to inspect the data that Solr writes to the data volume:
