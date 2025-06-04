@@ -54,11 +54,6 @@ docker
 You can also put other config sets under `docker/configsets`. They
 will be accessible by the folder name.
 
-On a working copy of this repo, you can do the above steps by:
-
-```shell
-make docker/configsets/dse
-```
 ### Run docker
 
 Now its time to pull the Solr docker image from [docker
@@ -97,7 +92,8 @@ path (cf. the second `-v ...` parameter). Only after that, we execute
 If you want more cores simply add `precreate-core CORE_NAME
 /opt/solr/server/solr/configsets/dse;` clauses. The path to the
 configset is optional. If you leave it, the default configset will be
-used for the core.
+used for the core. You can also create and manage cores manually in
+the dashboard.
 
 If you get an error message like the one below, you have to adjust the
 permissions of the `solrdata` directory which is mounted to the docker
