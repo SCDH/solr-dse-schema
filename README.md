@@ -46,10 +46,10 @@ command away:
 make standalone
 ```
 
-This will bring run Solr in docker. The dashboard is available under
+This will run Solr in docker. The dashboard is available under
 [localhost:8983](http://localhost:8983). Solr is run in standalone
-server mode. A core named `edition` with the `dse` schema is waiting
-for indexing your data.
+server mode. A core named `edition` configured with the `dse` schema
+is waiting for indexing your data.
 
 
 Read our instruction for running [Solr on Docker](docker).
