@@ -23,9 +23,6 @@ For every language, there are name patterns for dynamic fields:
 
 ## Getting started
 
-Read our instruction for using [Solr on Docker](docker) for setting
-things up.
-
 The simplest way to get the schema is to download the [released zip
 file](../../releases). Then, upload it to your Solr instance via the
 dashboard or via its [HTTP
@@ -41,6 +38,20 @@ instance.
 ```shell
 export SOLR_MODULES=analysis-extras
 ```
+
+If you clone this repo, an *up and running Solr instance* is just a
+command away:
+
+```
+make standalone
+```
+
+This will bring run Solr in docker. Solr is run as a standalone
+server. A core named `edition` with the `dse` schema is waiting for
+indexing your data.
+
+
+Read our instruction for running [Solr on Docker](docker).
 
 
 ## Hacking
