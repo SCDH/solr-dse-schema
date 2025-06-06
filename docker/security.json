@@ -1,0 +1,31 @@
+{
+    "authentication": {
+	"class":"solr.BasicAuthPlugin",
+	"unblockUnknown": false,
+	"credentials": {
+	    "solr": "IV0EHq1OnNrj6gvRCwvFwTrZ1+z1oBbnQdiVC3otuq0= Ndd7LKvVBAaZIF0QAVi1ekCfAJXr1GGfLtRUXhgrF8c=",
+	    "update-bot": "IV0EHq1OnNrj6gvRCwvFwTrZ1+z1oBbnQdiVC3otuq0= dXBkYXRlLWJvdDpTb2xyUm9ja3M="
+	}
+    },
+    "authorization": {
+	"class": "solr.RuleBasedAuthorizationPlugin",
+	"user-role": {
+	    "solr": "admin",
+	    "editor": "editor"
+	},
+	"permissions": [
+	    {
+		"name": "read",
+		"role": null
+	    },
+	    {
+		"name": "update",
+		"role": "editor"
+	    },
+	    {
+		"name": "all",
+		"role": "admin"
+	    }
+	]
+    }
+}
