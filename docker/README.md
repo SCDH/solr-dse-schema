@@ -121,6 +121,29 @@ wget https://scdh.zivgitlabpages.uni-muenster.de/tei-processing/tei-examples/sol
 curl "http://localhost:8983/solr/edition/update?commit=true&overwrite=true" -H "Content-Type: application/json;charset=utf8" --data-binary @solr-html.json
 ```
 
+### Security
+
+In order to secure your deployment, you have to put a `security.json`
+file to `SOLR_HOME/data` [according to the
+reference](https://solr.apache.org/guide/solr/latest/deployment-guide/authentication-and-authorization-plugins.html#using-security-json-with-solr),
+which is `/var/solr/data` in the
+[container](https://solr.apache.org/guide/solr/latest/deployment-guide/docker-faq.html#can-i-use-volumes-with-solr_home).
+
+We provide a [`security.json`](security.json) file which
+
+- allows un-authenticated requests to `/select` and similar API
+  endpoints falling under the
+  [**read**](https://solr.apache.org/guide/solr/latest/deployment-guide/rule-based-authorization-plugin.html#predefined-permissions)
+  permission
+- grants **update** permissions to the `update-bot` user, password *SolrRocks*
+- grants **all** permissions to the `solr` user, password *SolrRocks*
+
+```shell
+cp docker/security.json docker/solrdata/data/
+```
+
+For production, you should change the credentials for the `update-bot` and `solr` users.
+
 ## Cloud Cluster with Zookeeper
 
 Running in cloud mode is a bit more complicated. We have to use
