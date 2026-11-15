@@ -1073,13 +1073,42 @@
       <tokenizer name="whitespace"/>
     </analyzer>
   </fieldType>
+
+  <field name="id" type="string" multiValued="false" indexed="true" stored="true"/>
+
+  <!-- nested documents -->
+  <field name="_root_" type="string" indexed="true" multiValued="false" stored="true"/>
+  <field name="_nest_path_" type="_nest_path_" indexed="true" multiValued="false" stored="true" docValues="true"/>
+  <!--- We want nested documents to have a _type assigned! -->
+  <field name="_type" type="string" multiValued="true" indexed="true" stored="true" docValues="true"/>
+
+  <!-- FCS -->
+  <field name="fcs-pid" type="string" indexed="true" stored="true" docValues="true"/>
+  <field name="fcs-title" type="string" indexed="false" stored="true" docValues="true"/>
+  <field name="fcs-title-lang" type="string" indexed="false" stored="true" docValues="true"/>
+  <field name="fcs-description" type="string" indexed="false" stored="true" docValues="true"/>
+  <field name="fcs-description-lang" type="string" indexed="false" stored="true" docValues="true"/>
+  <field name="fcs-institution" type="string" indexed="false" stored="true" docValues="true"/>
+  <field name="fcs-institution-lang" type="string" indexed="false" stored="true" docValues="true"/>
+  <field name="fcs-landing-page-uri" type="string" indexed="false" stored="true" docValues="true"/>
+  <field name="fcs-available-dataviews" type="string" multiValued="true" indexed="false" stored="true" docValues="true"/>
+  <field name="fcs-available-layers" type="string"  multiValued="true" indexed="false" stored="true" docValues="true"/>
+  <!-- FCS Resource information like title, description, institution use key-value antipattern for getting lang -->
+  <!-- basic search, tags will be stripped by update request processor chain -->
+  <field name="fcs-dataview-hits" type="text_general" indexed="true"/>
+
+  <!-- support key-value antipattern -->
+  <field name="_key" type="string" multiValued="false" indexed="true" stored="true" docValues="true"/>
+  <field name="_value" type="string" multiValued="true" indexed="true" stored="true" docValues="true"/>
+  <field name="_lang" type="string" docValues="true" indexed="true" stored="false" useDocValuesAsStored="true"/>
+
+  <!-- DSE -->
   <field name="all-tokens" type="text_general" multiValued="true" indexed="true" stored="true"/>
   <field name="_text_" type="text_general" multiValued="true" indexed="true" stored="false"/>
   <field name="_html_" type="html_general" multiValued="true" indexed="true" stored="false"/>
   <field name="_version_" type="plong" indexed="false" stored="false"/>
   <field name="html-uri" type="string" docValues="true" indexed="true" stored="false" useDocValuesAsStored="true"/>
   <field name="html_ar" type="text_general" docValues="false" indexed="true" stored="true"/>
-  <field name="id" type="string" multiValued="false" indexed="true" required="true" stored="true"/>
   <field name="lang" type="string" docValues="true" indexed="true" stored="false" useDocValuesAsStored="true"/>
   <field name="meter" type="string" docValues="true" indexed="true" stored="false" useDocValuesAsStored="true"/>
   <field name="person" type="strings" docValues="true" indexed="true" stored="false" useDocValuesAsStored="true"/>
