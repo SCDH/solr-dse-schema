@@ -679,6 +679,7 @@
   <initParams path="/update/**,/query,/select,/spell">
     <lst name="defaults">
       <str name="df">_text_</str>
+      <str name="update.chain">edition</str>
     </lst>
   </initParams>
 
@@ -964,17 +965,39 @@
 
   <!-- copy *_htm_LANG fields to *_hts_LANG -->
   <updateProcessor class="solr.processor.CloneFieldUpdateProcessorFactory" name="htm-to-hts">
-    <str name="pattern">^([^_]+)_htm_([a-zA-Z]+)$</str>
-    <str name="replacement">$1_hts_$2</str>
+    <lst name="source">
+      <str name="fieldRegex">^([^_]+)_htm_([a-zA-Z]+)$</str>
+    </lst>
+    <lst name="dest">
+      <str name="pattern">^([^_]+)_htm_([a-zA-Z]+)$</str>
+      <str name="replacement">$1_hts_$2</str>
+    </lst>
+  </updateProcessor>
+
+
+  <updateProcessor class="solr.HTMLStripFieldUpdateProcessorFactory" name="fcs-hits-strip-tags">
+    <str name="fieldRegex">^fcs-dataview-hits$</str>
+  </updateProcessor>
+
+  <!-- normalize space in *_hts_LANG fields -->
+  <updateProcessor class="solr.RegexReplaceProcessorFactory" name="fcs-hits-normalize-space">
+    <str name="fieldRegex">^fcs-dataview-hits$</str>
+    <str name="pattern">\s+</str>
+    <str name="replacement"> </str>
+    <str name="literalReplacement">true</str>
+  </updateProcessor>
+
+  <!-- strip leading and trailing whitespace -->
+  <updateProcessor class="solr.TrimFieldUpdateProcessorFactory" name="fcs-hits-strip-space">
+    <str name="fieldRegex">^fcs-dataview-hits$</str>
   </updateProcessor>
 
 
 
-
   <!-- The update.autoCreateFields property can be turned to false to disable schemaless mode -->
-  <updateRequestProcessorChain name="add-unknown-fields-to-the-schema"
+  <updateRequestProcessorChain name="edition"
     default="${update.autoCreateFields:true}"
-    processor="uuid,remove-blank,field-name-mutating,max-fields,parse-boolean,parse-long,parse-double,parse-date,add-schema-fields,htm-to-hts,strip-tags,normalize-space,strip-space">
+    processor="uuid,remove-blank,field-name-mutating,max-fields,parse-boolean,parse-long,parse-double,parse-date,add-schema-fields,htm-to-hts,strip-tags,normalize-space,strip-space,fcs-hits-strip-tags,fcs-hits-normalize-space,fcs-hits-strip-space">
     <processor class="solr.LogUpdateProcessorFactory"/>
     <processor class="solr.DistributedUpdateProcessorFactory"/>
     <processor class="solr.RunUpdateProcessorFactory"/>
