@@ -1,5 +1,6 @@
 SOLR_HOST ?= "localhost"
 SOLR_PORT ?= "8983"
+SOLR_VERSION ?= 9.8.1
 
 SCHEMA := $(wildcard conf/*)
 
@@ -32,7 +33,7 @@ standalone: docker/configsets/dse
 	-v "$(realpath docker/configsets/dse):/opt/solr/server/solr/configsets/dse" \
 	-p 8983:8983 \
 	-e SOLR_MODULES=analysis-extras \
-	solr bash -c "precreate-core edition /opt/solr/server/solr/configsets/dse; exec solr -f"
+	solr:$(SOLR_VERSION) bash -c "precreate-core edition /opt/solr/server/solr/configsets/dse; exec solr -f"
 
 
 clean:
