@@ -1093,6 +1093,7 @@
   <field name="fcs-landing-page-uri" type="string" indexed="false" stored="true" docValues="true"/>
   <field name="fcs-available-dataviews" type="string" multiValued="true" indexed="false" stored="true" docValues="true"/>
   <field name="fcs-available-layers" type="string"  multiValued="true" indexed="false" stored="true" docValues="true"/>
+  <field name="fcs-pid-and-ancestors" type="string" multiValued="true" indexed="true" stored="true" docValues="true"/>
   <!-- FCS Resource information like title, description, institution use key-value antipattern for getting lang -->
   <!-- basic search, tags will be stripped by update request processor chain -->
   <field name="fcs-dataview-hits" type="text_general" indexed="true"/>
